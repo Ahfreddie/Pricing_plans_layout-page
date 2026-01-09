@@ -1,0 +1,152 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  text-align: center;
+}
+
+h2,
+p {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.pricing-card hr {
+  width: 80%;
+  margin: 0 auto;
+  border: none;
+  outline: none;
+  height: 1px;
+  color: currentColor;
+  background-color: currentColor;
+  border-radius: 8px;
+}
+
+.pricing-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  border: 2px solid black;
+  width: 600px;
+  margin: 20px auto;
+  gap: 20px;
+  padding: 20px 20px;
+  border-radius: 8px;
+  background-color: #bcb4ff;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 200px;
+  border: 2px solid black;
+  width: 420px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  height: 360px;
+  color: var(--card-bg, #fffeec);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+     box-shadow: 0 10px 20px rgba(0,0,0,0.15), 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1.5rem;
+}
+
+.feature {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: bold;
+}
+
+.pricing-card .feature::before {
+  content: "✗";
+  opacity: 0.4;
+}
+
+.basic-plan .profile::before,
+.basic-plan .social::before {
+  content: "✓";
+  opacity: 1;
+}
+
+.pro-plan .profile::before,
+.pro-plan .social::before,
+.pro-plan .collab::before,
+.pro-plan .market::before {
+  content: "✓";
+  opacity: 1;
+}
+
+.premium-plan .feature::before {
+  content: "✓";
+  opacity: 1;
+}
+
+.basic-plan {
+  --card-bg: #fffeec;
+  --card-fg: #bcb4ff;
+  background-color: var(--card-bg);
+  color: var(--card-fg);
+  order: 0;
+}
+
+.pro-plan {
+  --card-bg: #cac426;
+  --card-fg: #222223;
+  background-color: var(--card-bg);
+  color: var(--card-fg);
+  flex-grow: 2;
+  order: 1;
+}
+
+.premium-plan {
+  --card-bg: #222223;
+  --card-fg: #cac426;
+  background-color: var(--card-bg);
+  color: var(--card-fg);
+  order: 2;
+}
+
+.pricing-card .choose {
+  border-radius: 4px;
+  height: 30px;
+  color: var(--card-bg);
+  border: none;
+  background-color: var(--card-fg);
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.pricing-card .choose:hover {
+  transform: scale(1.05); /* tiny pop */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2); /* subtle lift */
+  opacity: 0.9;
+}
